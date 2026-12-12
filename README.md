@@ -2,8 +2,8 @@
 
 Проект 1 по курсу JavaScript (нативный JS).
 
-- **Сайт:** _ссылка на GitHub Pages_
-- **Репозиторий:** _ссылка на репозиторий_
+- **Сайт:** https://eliza-kaliamova.github.io/SemWork-shared-expenses/
+- **Репозиторий:** https://github.com/Eliza-Kaliamova/SemWork-shared-expenses
 
 ## О приложении
 
