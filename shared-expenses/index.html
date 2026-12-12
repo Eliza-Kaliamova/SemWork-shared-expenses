@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Записывайте общие покупки и узнавайте, кто кому сколько должен.">
+  <title>Общие расходы</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero__body">
+      <div>
+        <h1 class="hero__title">Общие расходы</h1>
+        <p class="hero__text">Запишите, кто платил за компанию. Приложение посчитает доли и предложит переводы.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell workspace">
+    <p id="status-message" class="status" role="status" aria-atomic="true"></p>
+    <p id="storage-warning" class="status status--warning" role="status" aria-atomic="true"></p>
+
+    <div class="workspace__columns">
+      <div class="workspace__column">
+        <section class="panel" aria-labelledby="people-title">
+          <h2 id="people-title" class="panel__title">Участники <span id="people-count" class="count">0</span></h2>
+          <form id="person-form" class="person-form">
+            <label class="field-label" for="person-name">Имя участника</label>
+            <div class="person-form__row">
+              <input id="person-name" class="field" name="name" maxlength="40" required placeholder="Например, Аня"
+                     aria-describedby="person-name-hint">
+              <button id="add-person-button" class="button button--primary" type="submit">Добавить</button>
+            </div>
+            <small id="person-name-hint" class="field-hint">От 2 до 40 символов, начинается с буквы</small>
+          </form>
+          <p id="people-empty" class="hint">Добавьте тех, кто участвует в общих покупках.</p>
+          <ul id="people-list" class="rows"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="expense-title">
+          <h2 id="expense-title" class="panel__title">Новая покупка</h2>
+          <p id="expense-hint" class="hint">Добавьте минимум двух участников.</p>
+          <form id="expense-form" class="expense-form">
+            <fieldset id="expense-fields" class="expense-form__fields" disabled>
+              <label class="field-label" for="expense-name">Название</label>
+              <input id="expense-name" class="field" name="title" maxlength="60" required placeholder="Например, ужин"
+                     aria-describedby="expense-name-hint">
+              <small id="expense-name-hint" class="field-hint">До 60 символов, хотя бы одна буква</small>
+
+              <div class="expense-form__row">
+                <div>
+                  <label class="field-label" for="expense-amount">Сумма, ₽</label>
+                  <input id="expense-amount" class="field" name="amount" inputmode="decimal" maxlength="12" required
+                         placeholder="1 200,50" aria-describedby="amount-hint">
+                  <small id="amount-hint" class="field-hint">До 999 999,99 ₽</small>
+                </div>
+                <div>
+                  <label class="field-label" for="expense-payer">Кто заплатил</label>
+                  <select id="expense-payer" class="field" name="payer" required></select>
+                </div>
+              </div>
+
+              <fieldset class="beneficiaries">
+                <legend class="field-label">Между кем разделить</legend>
+                <div id="beneficiaries" class="beneficiaries__list"></div>
+              </fieldset>
+
+              <button class="button button--primary" type="submit">Добавить покупку</button>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+
+      <div class="workspace__column">
+        <section class="panel panel--summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" class="panel__title">Кто кому переводит</h2>
+          <div class="summary-total">
+            <span>Всего расходов</span>
+            <strong id="total" class="summary-total__value">0 ₽</strong>
+          </div>
+          <p id="transfer-empty" class="hint">Переводы появятся после добавления покупок.</p>
+          <ul id="transfer-list" class="rows"></ul>
+          <details id="balance-details" class="balances" hidden>
+            <summary class="balances__toggle">Балансы участников</summary>
+            <ul id="balance-list" class="rows"></ul>
+          </details>
+          <button id="send-report-button" class="button button--primary summary-send" type="button" hidden>
+            Отправить отчёт на сервер
+          </button>
+          <p id="report-status" class="status summary-status" role="status" aria-atomic="true"></p>
+        </section>
+
+        <section id="payments-panel" class="panel" aria-labelledby="payments-title" hidden>
+          <h2 id="payments-title" class="panel__title">Погашенные долги <span id="payment-count" class="count">0</span></h2>
+          <p class="hint">Если отметили по ошибке, нажмите «Отменить».</p>
+          <ul id="payment-list" class="rows"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="history-title">
+          <h2 id="history-title" class="panel__title">Покупки <span id="expense-count" class="count">0</span></h2>
+          <p id="expenses-empty" class="hint">Добавленные покупки появятся здесь.</p>
+          <ul id="expense-list" class="rows"></ul>
+        </section>
+      </div>
+    </div>
+
+    <button id="reset-button" class="button button--quiet workspace__reset" type="button" hidden>Очистить все данные</button>
+  </main>
+</body>
+</html>
